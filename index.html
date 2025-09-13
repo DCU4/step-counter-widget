@@ -11,7 +11,37 @@
   <body>
     <main>
       <h1>Steps</h1>
+
+      <p id="step-display">0</p>
+
+      
     </main>
     <!-- <script src="" type="module"></script> -->
+
+    <script>
+      // This code snippet illustrates the concept.
+      // Full implementation requires careful tuning of thresholds and potentially
+      // more sophisticated algorithms to accurately detect steps and filter out noise.
+
+      let stepCount = 0;
+      let lastAccelerationZ = 0;
+      const threshold = 0.5; // Adjust this value based on desired sensitivity
+
+      if (window.DeviceMotionEvent) {
+          window.addEventListener('devicemotion', (event) => {
+              const accelerationZ = event.accelerationIncludingGravity.z;
+        console.log(accelerationZ)
+
+              // Detect a "peak" in acceleration (e.g., when foot hits the ground)
+              if (accelerationZ > lastAccelerationZ + threshold) {
+                  stepCount++;
+                  document.getElementById('step-display').textContent = stepCount;
+              }
+              lastAccelerationZ = accelerationZ;
+          });
+      } else {
+          console.warn("DeviceMotionEvent not supported. Cannot detect steps from accelerometer.");
+      }
+    </script>
   </body>
 </html>
